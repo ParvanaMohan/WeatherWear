@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WeatherWear</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="mild">
+<div class="bg"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span></div>
+
+<header>
+  <div class="logo">🌦️ WeatherWear</div>
+  <nav>
+    <button class="tab active" data-tab="home">Weather</button>
+    <button class="tab" data-tab="wardrobe">My Wardrobe</button>
+    <button class="tab" data-tab="travel">Travel Packing</button>
+  </nav>
+  <select id="comfort" title="How do you feel temperature?">
+    <option value="normal">😊 I feel normal</option>
+    <option value="cold">🥶 I feel cold easily</option>
+    <option value="warm">😅 I feel warm easily</option>
+    <option value="hot">🥵 I feel hot easily</option>
+  </select>
+</header>
+
+<main>
+  <!-- WEATHER -->
+  <section id="home" class="page active">
+    <div class="searchbox">
+      <input id="search" placeholder="Search any city in the world…" autocomplete="off">
+      <button id="go">Search</button>
+      <button id="loc" title="Use my location">📍</button>
+      <ul id="list" class="suggest"></ul>
+    </div>
+
+    <div class="hero glass tilt">
+      <div class="heroL">
+        <p class="place" id="placeName">Loading…</p>
+        <div class="temp" id="bigTemp">--°</div>
+        <p class="cond" id="cond"></p>
+      </div>
+      <div class="scene">
+        <div class="cube">
+          <div class="f1" id="face1">🌤️</div><div class="f2">🌡️</div><div class="f3">👕</div>
+          <div class="f4">🌍</div><div class="f5">☔</div><div class="f6">🧥</div>
+        </div>
+      </div>
+      <div class="stats">
+        <div><span>Feels like</span><b id="feels">--</b></div>
+        <div><span>Humidity</span><b id="hum">--</b></div>
+        <div><span>Wind</span><b id="wind">--</b></div>
+        <div><span>High / Low</span><b id="hi">--</b></div>
+      </div>
+    </div>
+
+    <h2>⏪ Previous 7 days</h2>
+    <div class="row" id="pastRow"></div>
+    <h2>⏩ Next 7 days <small>(tap a day to see its outfit)</small></h2>
+    <div class="row" id="nextRow"></div>
+
+    <h2>👗 Outfit suggestion <span id="outDay"></span></h2>
+    <div class="controls">
+      <select id="style">
+        <option>Everyday</option><option>Casual</option><option>Traditional</option>
+        <option>Modern</option><option>Formal</option><option>Gym</option><option>Sports</option>
+      </select>
+      <button id="todayBtn">Back to today</button>
+    </div>
+    <div id="outfit"></div>
+
+    <h2>🧺 From your wardrobe</h2>
+    <div id="wpickHome" class="glass pad"></div>
+  </section>
+
+  <!-- WARDROBE -->
+  <section id="wardrobe" class="page">
+    <h2>🧺 Customize your wardrobe</h2>
+    <div class="glass pad">
+      <div class="controls">
+        <input id="wName" placeholder="Item name (e.g. Blue denim jacket)">
+        <select id="wCat">
+          <option value="top">Top</option><option value="bottom">Bottom</option>
+          <option value="footwear">Footwear</option><option value="outerwear">Outerwear</option>
+          <option value="rainwear">Rainwear</option>
+        </select>
+        <select id="wWarm">
+          <option value="1">Very light (hot days)</option><option value="2">Light</option>
+          <option value="3">Medium</option><option value="4">Warm (cold days)</option>
+        </select>
+        <button id="wAdd">Add item</button>
+      </div>
+    </div>
+    <h2>My items</h2>
+    <div id="wList" class="chips"></div>
+    <h2>✨ Today's pick</h2>
+    <div class="controls"><button id="shuffle">🎲 Suggest from my wardrobe</button></div>
+    <div id="wpick" class="glass pad"></div>
+  </section>
+
+  <!-- TRAVEL -->
+  <section id="travel" class="page">
+    <h2>🧳 Plan your trip packing</h2>
+    <div class="searchbox">
+      <input id="tSearch" placeholder="Destination (any city in the world)" autocomplete="off">
+      <input id="tDays" type="number" min="1" max="60" value="5" title="Number of days">
+      <button id="tGo">Plan my packing</button>
+      <ul id="tList" class="suggest"></ul>
+    </div>
+    <div id="tResult"></div>
+  </section>
+</main>
+
+<footer>Weather data by Open-Meteo · WeatherWear</footer>
+<script src="script.js"></script>
+</body>
+</html>
